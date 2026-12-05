@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_screen" android:orientation="vertical">
+ <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="56dp" app:title="Detail Laporan" app:titleTextColor="@color/ink" app:navigationIcon="@drawable/ic_back"/>
+ <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="17dp" android:orientation="vertical">
+   <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" app:cardBackgroundColor="@color/glass" app:cardCornerRadius="25dp" app:strokeColor="@color/glass_edge" app:strokeWidth="1dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="20dp" android:orientation="vertical">
+     <TextView android:id="@+id/reportNumber" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/primary" android:textSize="12sp" android:textStyle="bold" />
+     <TextView android:id="@+id/kindTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:textSize="23sp" android:textStyle="bold" android:textColor="@color/ink" />
+     <TextView android:id="@+id/statusBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_badge_amber" android:paddingHorizontal="12dp" android:paddingVertical="8dp" android:textColor="@color/amber" android:textSize="12sp" android:textStyle="bold" />
+     <TextView android:id="@+id/reportDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:textColor="@color/ink" android:textSize="14sp" android:lineSpacingExtra="5dp" />
+     <TextView android:id="@+id/reportMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:textColor="@color/secondary" android:textSize="12sp" android:lineSpacingExtra="6dp" />
+     <com.google.android.material.button.MaterialButton android:id="@+id/showLocationButton" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="13dp" android:text="Lihat titik lokasi" />
+    </LinearLayout>
+   </com.google.android.material.card.MaterialCardView>
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Dokumentasi" android:textSize="17sp" android:textColor="@color/ink" android:textStyle="bold"/>
+   <LinearLayout android:id="@+id/photoList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="9dp" />
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Rekomendasi &amp; penugasan" android:textSize="17sp" android:textColor="@color/ink" android:textStyle="bold"/>
+   <TextView android:id="@+id/assignmentInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp" android:layout_marginTop="9dp" android:background="@drawable/bg_glass" android:textColor="@color/secondary" android:textSize="13sp" />
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Riwayat penanganan" android:textSize="17sp" android:textColor="@color/ink" android:textStyle="bold"/>
+   <LinearLayout android:id="@+id/timeline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+   <com.google.android.material.button.MaterialButton android:id="@+id/actionButton" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="16dp" android:text="Tindak Lanjut" android:visibility="gone" />
+   <com.google.android.material.button.MaterialButton android:id="@+id/deleteButton" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="10dp" android:text="@string/delete_report" android:textColor="@color/danger" app:strokeColor="@color/danger" android:visibility="gone" />
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Semua perubahan pada prototipe terjadi di perangkat ini. Tidak ada pengiriman ke instansi nyata." android:paddingVertical="16dp" android:gravity="center" android:textColor="@color/secondary" android:textSize="11sp"/>
+  </LinearLayout>
+ </androidx.core.widget.NestedScrollView>
+</LinearLayout>

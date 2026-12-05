@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@drawable/bg_screen">
+ <LinearLayout android:id="@+id/homeBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+  <FrameLayout android:layout_width="match_parent" android:layout_height="220dp" android:background="@drawable/bg_hero">
+   <View android:layout_width="152dp" android:layout_height="152dp" android:layout_gravity="top|end" android:layout_margin="20dp" android:background="@drawable/bg_glow"/>
+   <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="22dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LAYANAN PELAPORAN" android:textSize="11sp" android:textColor="@color/white" android:letterSpacing="0.1" />
+    <TextView android:id="@+id/heroWelcome" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Keselamatan dimulai dari informasi awal." android:textSize="24sp" android:textStyle="bold" android:maxLines="3" android:textColor="@color/white" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Catat lokasi dan indikasi kejadian secara terstruktur." android:textColor="@color/white" android:alpha="0.9" android:textSize="13sp" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/heroReportButton" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginTop="13dp" android:text="Buat laporan" android:textColor="@color/primary_deep" app:backgroundTint="@color/white"/>
+   </LinearLayout>
+  </FrameLayout>
+  <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" app:cardCornerRadius="19dp" app:cardBackgroundColor="@color/amber_container" app:cardElevation="0dp">
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="15dp" android:text="@string/safe_note" android:textColor="@color/ink" android:textSize="13sp" />
+  </com.google.android.material.card.MaterialCardView>
+  <com.google.android.material.card.MaterialCardView android:id="@+id/bnpbCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" app:cardCornerRadius="19dp" app:cardBackgroundColor="@color/glass" app:strokeColor="@color/glass_edge" app:strokeWidth="1dp" app:cardElevation="2dp" android:clickable="true" android:focusable="true">
+   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_web" app:tint="@color/primary" android:contentDescription="Icon Web" />
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="12dp">
+     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bnpb_web_title" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/ink" />
+     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bnpb_web_subtitle" android:textSize="12sp" android:textColor="@color/secondary" />
+    </LinearLayout>
+   </LinearLayout>
+  </com.google.android.material.card.MaterialCardView>
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:text="Ringkasan laporan" android:textColor="@color/ink" android:textSize="19sp" android:textStyle="bold"/>
+  <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:columnCount="2" android:alignmentMode="alignMargins">
+   <include layout="@layout/card_stat" android:id="@+id/statIncoming" />
+   <include layout="@layout/card_stat" android:id="@+id/statVerified" />
+   <include layout="@layout/card_stat" android:id="@+id/statProgress" />
+   <include layout="@layout/card_stat" android:id="@+id/statFinished" />
+  </GridLayout>
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="23dp" android:text="Laporan terbaru" android:textColor="@color/ink" android:textSize="19sp" android:textStyle="bold"/>
+  <LinearLayout android:id="@+id/latestList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+  <TextView android:id="@+id/emptyHome" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:padding="18dp" android:background="@drawable/bg_glass" android:text="Belum ada laporan. Anda dapat memulai dengan tombol Buat laporan." android:textColor="@color/secondary" android:textSize="13sp" />
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center" android:text="MODE SIMULASI LOKAL • BUKAN LAYANAN TANGGAP DARURAT" android:textSize="10sp" android:textColor="@color/secondary"/>
+ </LinearLayout>
+</androidx.core.widget.NestedScrollView>

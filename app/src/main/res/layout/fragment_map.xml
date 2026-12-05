@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:background="@drawable/bg_screen">
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Peta laporan yang boleh Anda akses" android:padding="6dp" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/ink" />
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Peta dasar memakai OpenStreetMap saat internet tersedia. Lokasi laporan yang belum diverifikasi tidak dibuka untuk publik." android:textColor="@color/secondary" android:textSize="12sp" android:padding="6dp"/>
+ <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" android:background="@drawable/bg_glass">
+  <WebView android:id="@+id/mapWebView" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="3dp" android:contentDescription="Peta interaktif dengan marker laporan simulasi"/>
+ </FrameLayout>
+ <TextView android:id="@+id/mapSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="11dp" android:text="Tidak ada koordinat yang ditampilkan." android:textColor="@color/secondary" android:textSize="12sp" android:gravity="center"/>
+</LinearLayout>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_screen">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingTop="9dp">
+   <TextView android:id="@+id/reportCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="19dp" android:paddingBottom="6dp" android:text="Laporan sesuai hak akses akun" android:textColor="@color/secondary" android:textSize="13sp"/>
+   <com.google.android.material.textfield.TextInputLayout android:id="@+id/searchLayout" style="@style/GlassInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:layout_marginBottom="6dp" android:hint="@string/search_hint" app:startIconDrawable="@drawable/ic_search" app:endIconMode="clear_text">
+     <com.google.android.material.textfield.TextInputEditText android:id="@+id/searchInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:singleLine="true" android:textColor="@color/ink" />
+   </com.google.android.material.textfield.TextInputLayout>
+   <com.google.android.material.chip.ChipGroup android:id="@+id/filterGroup" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="12dp" android:paddingEnd="12dp" app:singleSelection="true" app:selectionRequired="true">
+    <com.google.android.material.chip.Chip android:id="@+id/chipAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Semua" android:checked="true" />
+    <com.google.android.material.chip.Chip android:id="@+id/chipPending" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Menunggu" />
+    <com.google.android.material.chip.Chip android:id="@+id/chipActive" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Diproses" />
+    <com.google.android.material.chip.Chip android:id="@+id/chipDone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Selesai" />
+   </com.google.android.material.chip.ChipGroup>
+   <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingStart="13dp" android:paddingEnd="13dp" android:paddingBottom="105dp" />
+ </LinearLayout>
+ <TextView android:id="@+id/emptyState" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:text="@string/no_records" android:gravity="center" android:padding="30dp" android:textSize="14sp" android:visibility="gone" android:textColor="@color/secondary"/>
+ <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton android:id="@+id/addReportFab" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_margin="20dp" android:text="Buat laporan" android:contentDescription="Buat laporan baru" app:icon="@drawable/ic_plus" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

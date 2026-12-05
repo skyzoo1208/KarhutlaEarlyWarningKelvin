@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<title>Peta laporan simulasi</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+html,body,#map{height:100%;width:100%;padding:0;margin:0;background:#e6efec;font-family:system-ui,Arial,sans-serif}#map{z-index:1}
+.notice{position:absolute;z-index:9999;top:12px;left:12px;right:12px;background:rgba(250,255,253,.92);border:1px solid #fff;border-radius:16px;box-shadow:0 4px 20px #294d4c24;padding:11px 13px;font-size:12px;color:#23464c;line-height:1.5}
+#fallback{display:none;position:absolute;inset:0;z-index:9999;padding:30px;box-sizing:border-box;align-items:center;justify-content:center;text-align:center;line-height:1.6;background:#e9f0ee;color:#23464c;font-size:15px}
+.leaflet-popup-content-wrapper{border-radius:16px}.dot{width:14px;height:14px;border-radius:50%;border:3px solid white;background:#af5b46;box-shadow:0 2px 12px #2448}
+</style></head>
+<body><div id="map"></div><div class="notice" id="help">Peta OpenStreetMap • mode simulasi lokal. Koordinat awal hanyalah contoh, bukan posisi GPS Anda.</div>
+<div id="fallback">Peta dasar memerlukan koneksi internet. Anda tetap dapat kembali ke formulir dan memasukkan latitude serta longitude secara manual.</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){'use strict';
+ let map,layer,selected=null;
+ function fail(){ document.getElementById('fallback').style.display='flex'; }
+ if(typeof L==='undefined'){fail();return;}
+ try {
+  map=L.map('map',{zoomControl:true,attributionControl:true}).setView([5.18,97.14],9);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+  layer=L.layerGroup().addTo(map);
+  window.showReports=function(reports){layer.clearLayers();if(!Array.isArray(reports))return;
+    const loc=[];
+    reports.forEach(function(r){if(!Number.isFinite(r.lat)||!Number.isFinite(r.lon))return;
+      const dot=L.circleMarker([r.lat,r.lon],{radius:8,color:'#fff',weight:2,fillColor:r.status==='Selesai'?'#3b936a':'#b65c43',fillOpacity:0.94});
+      dot.bindPopup('<b>SIMULASI #' + String(r.id).replace(/[<>&]/g,'') + '</b><br>' + String(r.kind).replace(/[<>&]/g,'') + '<br>' + String(r.status).replace(/[<>&]/g,''));
+      dot.addTo(layer);loc.push([r.lat,r.lon]);
+    });
+    if(loc.length===1)map.setView(loc[0],12);
+    else if(loc.length>1)map.fitBounds(loc,{padding:[35,35],maxZoom:12});
+    document.getElementById('help').textContent='Lokasi laporan sesuai hak akses. Semua laporan dalam prototipe ini hanya tersimpan pada perangkat.';
+  };
+  window.configurePicker=function(lat,lon){
+    const coords=(Number.isFinite(lat)&&Number.isFinite(lon))?[lat,lon]:[5.18,97.14];
+    map.setView(coords,12);
+    document.getElementById('help').textContent='Ketuk peta untuk menentukan pin. Jangan menganggap titik awal sebagai lokasi kejadian.';
+    if(selected)map.removeLayer(selected);
+    selected=L.marker(coords,{draggable:true}).addTo(map);
+    function update(ll){selected.setLatLng(ll);if(window.AndroidPicker&&window.AndroidPicker.onPointSelected){window.AndroidPicker.onPointSelected(ll.lat.toFixed(6),ll.lng.toFixed(6));}}
+    map.off('click');map.on('click',function(e){update(e.latlng)});
+    selected.on('dragend',function(){update(selected.getLatLng())});
+  };
+  setTimeout(function(){map.invalidateSize()},250);
+ }catch(e){fail()}
+})();
+</script></body></html>

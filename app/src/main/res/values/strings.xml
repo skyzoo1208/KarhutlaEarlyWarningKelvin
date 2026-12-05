@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="app_name">Siaga Karhutla</string>
+<string name="app_title">Peringatan Dini Karhutla</string>
+<string name="app_subtitle">Pelaporan dini kebakaran hutan dan lahan</string>
+<string name="demo_notice">PROTOTIPE LOKAL — tidak tersambung ke instansi darurat maupun server.</string>
+<string name="nav_home">Beranda</string>
+<string name="nav_reports">Laporan</string>
+<string name="nav_map">Peta</string>
+<string name="nav_updates">Aktivitas</string>
+<string name="nav_profile">Akun</string>
+<string name="go_back">Kembali</string>
+<string name="make_report">Buat Laporan</string>
+<string name="safe_note">Prioritaskan keselamatan. Jangan mendekati api untuk mengambil foto. Untuk kondisi darurat, hubungi layanan darurat resmi setempat.</string>
+<string name="login">Masuk</string>
+<string name="register">Daftar</string>
+<string name="email">Email</string>
+<string name="password">Kata sandi</string>
+<string name="full_name">Nama lengkap</string>
+<string name="phone">Nomor telepon</string>
+<string name="incident_type">Jenis kejadian</string>
+<string name="description">Deskripsi kejadian</string>
+<string name="incident_time">Waktu pengamatan</string>
+<string name="location_description">Deskripsi lokasi (opsional)</string>
+<string name="latitude">Latitude</string>
+<string name="longitude">Longitude</string>
+<string name="get_location">Gunakan GPS</string>
+<string name="pick_map">Pilih titik peta</string>
+<string name="add_photo">Pilih Foto</string>
+<string name="take_photo">Foto Kamera</string>
+<string name="review_send">Periksa &amp; Simpan</string>
+<string name="save_locally">Simpan laporan lokal</string>
+<string name="report_history">Riwayat Status</string>
+<string name="refresh">Muat Ulang</string>
+<string name="sign_out">Keluar Akun</string>
+<string name="no_records">Belum ada laporan yang dapat ditampilkan.</string>
+<string name="add_agency">Kelola Instansi Simulasi</string>
+<string name="bnpb_web_title">Portal Resmi BNPB</string>
+<string name="bnpb_web_subtitle">Informasi &amp; Edukasi Kebencanaan (bnpb.go.id)</string>
+<string name="bnpb_portal_button">Buka Website BNPB Official</string>
+<string name="delete_report">Hapus Laporan</string>
+<string name="delete_report_confirm_title">Hapus laporan ini?</string>
+<string name="delete_report_confirm_msg">Apakah Anda yakin ingin menghapus laporan ini? Data yang dihapus tidak dapat dikembalikan.</string>
+<string name="delete_report_success">Laporan berhasil dihapus</string>
+<string name="search_hint">Cari jenis, deskripsi, atau alamat...</string>
+</resources>

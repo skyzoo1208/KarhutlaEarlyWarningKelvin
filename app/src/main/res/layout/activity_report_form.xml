@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/bg_screen">
+ <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="58dp" app:navigationIcon="@drawable/ic_back" app:title="Buat Laporan" app:titleTextColor="@color/ink" />
+ <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="18dp" android:orientation="vertical">
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Informasi awal membantu tindak lanjut." android:textColor="@color/ink" android:textSize="22sp" android:textStyle="bold"/>
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Isi yang Anda ketahui dari tempat aman. Data ini disimpan lokal untuk simulasi." android:textColor="@color/secondary" android:textSize="13sp" />
+   <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" app:cardCornerRadius="22dp" app:cardBackgroundColor="@color/glass" app:strokeColor="@color/glass_edge" app:strokeWidth="1dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="18dp" android:orientation="vertical">
+     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="01 / Detail kejadian" android:textColor="@color/primary" android:textStyle="bold" android:textSize="15sp" />
+     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Jenis indikasi" android:textSize="12sp" android:textColor="@color/secondary"/>
+     <Spinner android:id="@+id/kindSpinner" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_field" />
+     <com.google.android.material.textfield.TextInputLayout android:id="@+id/descriptionLayout" style="@style/GlassInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="Deskripsi kejadian (minimal 15 karakter)">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/descriptionInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="top" android:inputType="textCapSentences|textMultiLine" android:minLines="3" android:maxLines="6" android:textColor="@color/ink" />
+     </com.google.android.material.textfield.TextInputLayout>
+     <com.google.android.material.textfield.TextInputLayout style="@style/GlassInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Alamat atau petunjuk lokasi (opsional)">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/addressInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" android:maxLines="3" android:textColor="@color/ink" />
+     </com.google.android.material.textfield.TextInputLayout>
+     <com.google.android.material.textfield.TextInputLayout style="@style/GlassInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Waktu pengamatan">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/timeInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="datetime" android:focusable="false" android:clickable="true" android:textColor="@color/ink"/>
+     </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+   </com.google.android.material.card.MaterialCardView>
+   <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardCornerRadius="22dp" app:cardBackgroundColor="@color/glass" app:strokeColor="@color/glass_edge" app:strokeWidth="1dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="18dp" android:orientation="vertical">
+     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="02 / Lokasi kebakaran" android:textColor="@color/primary" android:textStyle="bold" android:textSize="15sp" />
+     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="GPS bersifat opsional. Anda dapat memilih pin atau mengetik koordinat." android:textColor="@color/secondary" android:textSize="12sp"/>
+     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:orientation="horizontal">
+       <com.google.android.material.button.MaterialButton android:id="@+id/gpsButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="50dp" android:text="Gunakan GPS" android:textSize="12sp"/>
+       <com.google.android.material.button.MaterialButton android:id="@+id/mapButton" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="50dp" android:layout_marginStart="8dp" android:text="Pilih di peta" android:textSize="12sp"/>
+     </LinearLayout>
+     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+      <com.google.android.material.textfield.TextInputLayout android:id="@+id/latitudeLayout" style="@style/GlassInput" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginTop="11dp" android:hint="Latitude">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/latInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal|numberSigned" android:textColor="@color/ink" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <com.google.android.material.textfield.TextInputLayout android:id="@+id/longitudeLayout" style="@style/GlassInput" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginTop="11dp" android:layout_marginStart="7dp" android:hint="Longitude">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/lonInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal|numberSigned" android:textColor="@color/ink" />
+      </com.google.android.material.textfield.TextInputLayout>
+     </LinearLayout>
+     <TextView android:id="@+id/locationAccuracy" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="Belum ada titik dipilih" android:textColor="@color/secondary" android:textSize="12sp" />
+    </LinearLayout>
+   </com.google.android.material.card.MaterialCardView>
+   <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardCornerRadius="22dp" app:cardBackgroundColor="@color/glass" app:strokeColor="@color/glass_edge" app:strokeWidth="1dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="18dp" android:orientation="vertical">
+     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="03 / Bukti foto (opsional)" android:textColor="@color/primary" android:textStyle="bold" android:textSize="15sp" />
+     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Maksimal 3 foto, masing-masing sampai 5 MB. Jangan mendekati api untuk mengambil foto." android:textColor="@color/secondary" android:textSize="12sp"/>
+     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="10dp">
+      <com.google.android.material.button.MaterialButton android:id="@+id/galleryButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="50dp" android:text="Pilih dari galeri" android:textSize="12sp"/>
+      <com.google.android.material.button.MaterialButton android:id="@+id/cameraButton" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="50dp" android:layout_marginStart="8dp" android:text="Foto kamera" android:textSize="12sp"/>
+     </LinearLayout>
+     <LinearLayout android:id="@+id/photoContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp" />
+    </LinearLayout>
+   </com.google.android.material.card.MaterialCardView>
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:padding="15dp" android:background="@drawable/bg_badge_amber" android:text="@string/safe_note" android:textColor="@color/ink" android:textSize="12sp" />
+   <com.google.android.material.button.MaterialButton android:id="@+id/reviewButton" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="17dp" android:text="Periksa &amp; Simpan Lokal" />
+  </LinearLayout>
+ </androidx.core.widget.NestedScrollView>
+</LinearLayout>

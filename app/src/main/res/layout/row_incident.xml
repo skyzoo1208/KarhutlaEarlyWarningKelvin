@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" app:cardBackgroundColor="@color/glass" app:cardCornerRadius="22dp" app:strokeColor="@color/glass_edge" app:strokeWidth="1dp" app:cardElevation="2dp">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+   <TextView android:id="@+id/rowKind" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/ink"/>
+   <TextView android:id="@+id/rowStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="9dp" android:paddingVertical="7dp" android:background="@drawable/bg_badge_amber" android:textColor="@color/amber" android:textSize="11sp" android:textStyle="bold"/>
+  </LinearLayout>
+  <TextView android:id="@+id/rowDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/secondary" android:maxLines="2" android:ellipsize="end" android:textSize="13sp" />
+  <TextView android:id="@+id/rowMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="11dp" android:textColor="@color/secondary" android:textSize="11sp"/>
+ </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

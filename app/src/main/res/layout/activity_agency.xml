@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/bg_screen">
+ <com.google.android.material.appbar.MaterialToolbar xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="56dp" app:title="Instansi &amp; Wilayah Simulasi" app:titleTextColor="@color/ink" app:navigationIcon="@drawable/ic_back" />
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="17dp" android:text="Area kerja berikut adalah contoh geometris untuk pengujian routing, bukan penetapan kewenangan resmi. Hanya admin simulasi dapat menambahkan area." android:textColor="@color/secondary" android:textSize="12sp" />
+ <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+  <LinearLayout android:id="@+id/agencyList" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:orientation="vertical"/>
+ </androidx.core.widget.NestedScrollView>
+ <com.google.android.material.button.MaterialButton android:id="@+id/addAgencyButton" android:layout_width="match_parent" android:layout_height="55dp" android:layout_margin="18dp" android:text="Tambah area simulasi" />
+</LinearLayout>

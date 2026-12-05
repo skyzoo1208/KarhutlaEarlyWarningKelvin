@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/mainRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/bg_screen">
+ <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="62dp" android:paddingStart="8dp" android:paddingEnd="10dp" app:title="Siaga Karhutla" app:titleTextColor="@color/ink" app:titleTextAppearance="@style/TextAppearance.MaterialComponents.Headline6" />
+ <FrameLayout android:id="@+id/fragmentContainer" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+ <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottomNav" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="68dp" android:background="@color/nav" app:menu="@menu/bottom_menu" app:itemIconTint="@color/nav_tint" app:itemTextColor="@color/nav_tint" app:labelVisibilityMode="labeled" app:elevation="5dp" />
+</LinearLayout>

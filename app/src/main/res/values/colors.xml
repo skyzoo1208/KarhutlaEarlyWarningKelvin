@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <color name="primary">#1F6671</color>
+ <color name="primary_deep">#163F49</color>
+ <color name="primary_light">#D6EEF0</color>
+ <color name="sage">#779C86</color>
+ <color name="background">#F3F7F6</color>
+ <color name="background_bottom">#E6EFEC</color>
+ <color name="surface">#F7FCFB</color>
+ <color name="glass">#E9FFFFFF</color>
+ <color name="glass_edge">#FFFFFFFF</color>
+ <color name="field">#F7FAFA</color>
+ <color name="ink">#21373B</color>
+ <color name="secondary">#526F74</color>
+ <color name="muted">#E1EBE9</color>
+ <color name="amber">#83531E</color>
+ <color name="amber_container">#F7E9D4</color>
+ <color name="danger">#A83C36</color>
+ <color name="danger_container">#FBE7E3</color>
+ <color name="success">#296D52</color>
+ <color name="success_container">#DCF0E6</color>
+ <color name="white">#FFFFFF</color>
+ <color name="divider">#CADAD7</color>
+ <color name="nav">#F7FCFB</color>
+</resources>

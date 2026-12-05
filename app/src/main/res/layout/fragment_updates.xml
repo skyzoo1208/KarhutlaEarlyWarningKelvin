@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_screen" android:orientation="vertical" android:padding="18dp">
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Aktivitas &amp; perubahan status" android:textColor="@color/ink" android:textSize="20sp" android:textStyle="bold"/>
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Diperbarui dari riwayat status lokal. Bukan push server antarpengguna." android:layout_marginTop="7dp" android:layout_marginBottom="14dp" android:textColor="@color/secondary" android:textSize="12sp"/>
+ <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+  <LinearLayout android:id="@+id/updatesContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+ </androidx.core.widget.NestedScrollView>
+</LinearLayout>
