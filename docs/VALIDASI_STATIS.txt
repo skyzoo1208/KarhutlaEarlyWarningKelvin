@@ -1,0 +1,10 @@
+STATIC QA REPORT - KARHUTLA EARLY WARNING KELVIN
+XML/Manifest parsed: 45
+Kotlin source files: 16
+IDs: 90
+7 ERD tables: users, reports, report_photos, status_histories, agencies, agency_areas, assignments
+Native API key: none. External server configured: none.
+Map uses HTTPS Leaflet CDN + OSM tiles, manual coordinates available.
+Role data: demo local only, no real institution routing.
+Tests: pure Kotlin route/status test executed independently; Gradle full build not run.
+Issue count: 0
