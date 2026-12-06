@@ -9,17 +9,18 @@ import java.security.SecureRandom
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.UUID
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
 
 /** Single-device prototype of the seven ERD entities. No server transmission. */
-class FireDatabase(context: Context) : SQLiteOpenHelper(context.applicationContext,"siaga_karhutla_local.db",null,2) {
+class FireDatabase(context: Context) : SQLiteOpenHelper(context.applicationContext,"siaga_karhutla_local.db",null,3) {
     companion object {
         fun now():String = SimpleDateFormat("dd MMM yyyy, HH:mm",Locale("id","ID")).format(Date())
         private const val TABLE_USERS = "users"
     }
     override fun onCreate(db:SQLiteDatabase) {
-        db.execSQL("""CREATE TABLE users (id_user INTEGER PRIMARY KEY AUTOINCREMENT,nama TEXT NOT NULL,email TEXT NOT NULL UNIQUE,password_hash TEXT NOT NULL,salt TEXT NOT NULL,no_hp TEXT NOT NULL,role TEXT NOT NULL,created_at TEXT NOT NULL)""")
+        db.execSQL("""CREATE TABLE users (id_user INTEGER PRIMARY KEY AUTOINCREMENT,nama TEXT NOT NULL,email TEXT NOT NULL UNIQUE,password_hash TEXT NOT NULL,salt TEXT NOT NULL,no_hp TEXT NOT NULL,role TEXT NOT NULL,created_at TEXT NOT NULL,firebase_uid TEXT UNIQUE)""")
         db.execSQL("""CREATE TABLE reports (id_report INTEGER PRIMARY KEY AUTOINCREMENT,id_user INTEGER NOT NULL,deskripsi TEXT NOT NULL,jenis_kejadian TEXT NOT NULL,latitude REAL NOT NULL,longitude REAL NOT NULL,alamat TEXT NOT NULL,waktu_kejadian TEXT NOT NULL,status TEXT NOT NULL,created_at TEXT NOT NULL,suggested_agency_id INTEGER DEFAULT 0,FOREIGN KEY(id_user) REFERENCES users(id_user))""")
         db.execSQL("""CREATE TABLE report_photos (id_foto INTEGER PRIMARY KEY AUTOINCREMENT,id_report INTEGER NOT NULL,nama_file TEXT NOT NULL,created_at TEXT NOT NULL,FOREIGN KEY(id_report) REFERENCES reports(id_report))""")
         db.execSQL("""CREATE TABLE status_histories (id_history INTEGER PRIMARY KEY AUTOINCREMENT,id_report INTEGER NOT NULL,id_user_pencatat INTEGER NOT NULL,status_sebelumnya TEXT NOT NULL,status_baru TEXT NOT NULL,keterangan TEXT NOT NULL,tanggal_perubahan TEXT NOT NULL,FOREIGN KEY(id_report) REFERENCES reports(id_report),FOREIGN KEY(id_user_pencatat) REFERENCES users(id_user))""")
@@ -33,15 +34,21 @@ class FireDatabase(context: Context) : SQLiteOpenHelper(context.applicationConte
         addAgencyInternal(db,"Posko Demo Aceh Utara","Wilayah contoh; bukan kantor resmi",5.11,97.01,4.80,5.42,96.78,97.39)
         addAgencyInternal(db,"Posko Demo Aceh Timur","Wilayah contoh; bukan kantor resmi",4.64,97.48,4.37,5.13,97.33,97.94)
     }
-    override fun onUpgrade(db:SQLiteDatabase,oldVersion:Int,newVersion:Int) {
-        db.execSQL("DROP TABLE IF EXISTS assignments")
-        db.execSQL("DROP TABLE IF EXISTS agency_areas")
-        db.execSQL("DROP TABLE IF EXISTS agencies")
-        db.execSQL("DROP TABLE IF EXISTS status_histories")
-        db.execSQL("DROP TABLE IF EXISTS report_photos")
-        db.execSQL("DROP TABLE IF EXISTS reports")
-        db.execSQL("DROP TABLE IF EXISTS users")
-        onCreate(db)
+    override fun onUpgrade(
+        db: SQLiteDatabase,
+        oldVersion: Int,
+        newVersion: Int
+    ) {
+        if (oldVersion < 3) {
+            db.execSQL(
+                "ALTER TABLE users ADD COLUMN firebase_uid TEXT"
+            )
+
+            db.execSQL(
+                "CREATE UNIQUE INDEX IF NOT EXISTS " +
+                "idx_users_firebase_uid ON users(firebase_uid)"
+            )
+        }
     }
     override fun onConfigure(db:SQLiteDatabase) { super.onConfigure(db);db.setForeignKeyConstraintsEnabled(true) }
     private fun passHash(password:String,salt:String):String {
@@ -156,6 +163,66 @@ class FireDatabase(context: Context) : SQLiteOpenHelper(context.applicationConte
             if(n>0){db.setTransactionSuccessful();true} else false
         } finally{db.endTransaction()}
     }
+    fun updateReportDetails(
+        user: User,
+        id: Long,
+        description: String,
+        address: String
+    ): Boolean {
+
+        val report = report(id, user) ?: return false
+
+        if (user.role != "Masyarakat") return false
+        if (report.reporterId != user.id) return false
+
+        if (report.status != FireRules.PENDING) {
+            return false
+        }
+
+        if (description.trim().length < 15) {
+            return false
+        }
+
+        val database = writableDatabase
+
+        val values = ContentValues().apply {
+            put("deskripsi", description.trim())
+            put("alamat", address.trim())
+        }
+
+        database.beginTransaction()
+
+        return try {
+            val updated = database.update(
+                "reports",
+                values,
+                "id_report=? AND id_user=? AND status=?",
+                arrayOf(
+                    id.toString(),
+                    user.id.toString(),
+                    FireRules.PENDING
+                )
+            )
+
+            if (updated == 1) {
+                appendHistory(
+                    database,
+                    id,
+                    user.id,
+                    FireRules.PENDING,
+                    FireRules.PENDING,
+                    "Pelapor memperbarui deskripsi/lokasi laporan."
+                )
+
+                database.setTransactionSuccessful()
+            }
+
+            updated == 1
+
+        } finally {
+            database.endTransaction()
+        }
+    }
     fun createReport(user:User,kind:String,description:String,address:String,observedAt:String,lat:Double,lon:Double,photos:List<String>):Long {
         require(user.role=="Masyarakat") { "Hanya pelapor masyarakat dapat membuat laporan." }
         require(kind.isNotBlank() && description.length>=15 && observedAt.isNotBlank() && FireRules.validCoordinates(lat,lon)) {"Laporan tidak valid"}
@@ -233,5 +300,71 @@ class FireDatabase(context: Context) : SQLiteOpenHelper(context.applicationConte
                 db.setTransactionSuccessful();true
             }
         } finally{db.endTransaction()}
+    }
+    fun firebaseCitizen(
+        uid: String,
+        name: String,
+        email: String,
+        phone: String
+    ): User? {
+        if (uid.isBlank() || email.isBlank()) return null
+
+        val normalizedEmail = email.trim().lowercase()
+
+        readableDatabase.query(
+            "users",
+            arrayOf("id_user"),
+            "firebase_uid=?",
+            arrayOf(uid),
+            null,
+            null,
+            null
+        ).use { cursor ->
+            if (cursor.moveToFirst()) {
+                return getUser(cursor.getLong(0))
+            }
+        }
+
+        // Jangan menghubungkan akun Firebase ke akun demo lokal
+        // berdasarkan email saja. Ini mencegah pengambilalihan
+        // peran Admin/Petugas lokal.
+        val emailExists = readableDatabase.query(
+            "users",
+            arrayOf("id_user"),
+            "email=?",
+            arrayOf(normalizedEmail),
+            null,
+            null,
+            null
+        ).use { it.moveToFirst() }
+
+        if (emailExists) return null
+
+        val salt = UUID.randomUUID().toString()
+        val randomPassword = UUID.randomUUID().toString()
+
+        val values = ContentValues().apply {
+            put("firebase_uid", uid)
+            put("nama", name.ifBlank {
+                normalizedEmail.substringBefore("@")
+            })
+            put("email", normalizedEmail)
+            put("no_hp", phone)
+            put("role", "Masyarakat")
+            put("salt", salt)
+            put("password_hash", passHash(randomPassword, salt))
+            put("created_at", now())
+        }
+
+        return try {
+            val id = writableDatabase.insertOrThrow(
+                "users",
+                null,
+                values
+            )
+            getUser(id)
+        } catch (e: Exception) {
+            null
+        }
     }
 }

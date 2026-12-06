@@ -14,8 +14,7 @@ class AgencyActivity:AppCompatActivity(){
     private lateinit var admin:User
     override fun onCreate(state:Bundle?){
         super.onCreate(state)
-        val id=getSharedPreferences("local_session",MODE_PRIVATE).getLong("user_id",-1)
-        val u=db.getUser(id)
+        val u = SessionGate.current(this, db)
         if(u?.role!="Admin"){finish();return}
         admin=u
         binding=ActivityAgencyBinding.inflate(layoutInflater)

@@ -1,5 +1,6 @@
 package com.kelvin.karhutla
 
+import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -19,9 +20,21 @@ class BnpbWebActivity : AppCompatActivity() {
         binding = ActivityBnpbWebBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.toolbar.setNavigationOnClickListener { finish() }
+        binding.toolbar.setNavigationOnClickListener {
+            if (binding.webView.canGoBack()) {
+                binding.webView.goBack()
+            } else {
+                finish()
+            }
+        }
 
         val web = binding.webView
+
+        binding.errorText.setOnClickListener {
+            binding.errorText.visibility = View.GONE
+            web.reload()
+        }
+
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
         web.settings.allowFileAccess = false
@@ -39,6 +52,17 @@ class BnpbWebActivity : AppCompatActivity() {
         }
 
         web.webViewClient = object : WebViewClient() {
+            override fun onPageStarted(
+                view: WebView?,
+                url: String?,
+                favicon: Bitmap?
+            ) {
+                super.onPageStarted(view, url, favicon)
+
+                binding.errorText.visibility = View.GONE
+                binding.progressBar.visibility = View.VISIBLE
+            }
+
             override fun onReceivedError(
                 view: WebView?,
                 request: WebResourceRequest?,
@@ -55,7 +79,26 @@ class BnpbWebActivity : AppCompatActivity() {
             }
         }
 
-        web.loadUrl("https://www.bnpb.go.id/")
+        val webState = savedInstanceState?.getBundle("web_state")
+
+        if (
+            webState == null ||
+            web.restoreState(webState) == null
+        ) {
+            web.loadUrl("https://www.bnpb.go.id/")
+        }
+    }
+
+    override fun onSaveInstanceState(
+        outState: Bundle
+    ) {
+        val webState = Bundle()
+
+        binding.webView.saveState(webState)
+
+        outState.putBundle("web_state", webState)
+
+        super.onSaveInstanceState(outState)
     }
 
     @Deprecated("Deprecated in Java")

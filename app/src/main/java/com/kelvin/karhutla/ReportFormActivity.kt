@@ -63,8 +63,12 @@ class ReportFormActivity:AppCompatActivity(){
     }
     override fun onCreate(savedInstanceState:Bundle?){
         super.onCreate(savedInstanceState)
-        val id=getSharedPreferences("local_session",MODE_PRIVATE).getLong("user_id",-1)
-        if(db.getUser(id)?.role!="Masyarakat"){finish();return}
+        val currentUser = SessionGate.current(this, db)
+
+        if (currentUser?.role != "Masyarakat") {
+            finish()
+            return
+        }
         binding=ActivityReportFormBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.toolbar.setNavigationOnClickListener{finish()}
@@ -185,7 +189,8 @@ class ReportFormActivity:AppCompatActivity(){
         val message="Jenis: $kind\nWaktu: $time\nKoordinat: ${AppUi.formatCoords(lat,lon)}\nFoto: ${photos.size}\nRekomendasi wilayah SIMULASI: $suggestion\n\nLaporan hanya akan disimpan pada perangkat. Belum dikirim ke server/instansi resmi. Tidak perlu mendekati api untuk mencari bukti."
         MaterialAlertDialogBuilder(this).setTitle("Periksa laporan Anda").setMessage(message)
             .setNegativeButton("Perbaiki",null).setPositiveButton("Simpan lokal"){_,_->
-                val u=db.getUser(getSharedPreferences("local_session",MODE_PRIVATE).getLong("user_id",-1))?:return@setPositiveButton
+                val u = SessionGate.current(this, db)
+                    ?: return@setPositiveButton
                 try {
                     val id=db.createReport(u,kind,desc,binding.addressInput.text?.toString()?.trim().orEmpty(),time,lat,lon,photos)
                     AppUi.toast(this,"Laporan #$id tersimpan di perangkat, belum dikirim ke instansi")

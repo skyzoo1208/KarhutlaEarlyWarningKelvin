@@ -1,6 +1,7 @@
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
+    id 'com.google.gms.google-services'
 }
 android {
     namespace 'com.kelvin.karhutla'
@@ -9,11 +10,20 @@ android {
         applicationId 'com.kelvin.karhutla'
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '1.0.0-demo'
+        versionCode 2
+        versionName '2.0.0'
+    }
+    signingConfigs {
+        release {
+            storeFile file('D:/AndroidSigning/karhutla-release.jks')
+            storePassword 'KarhutlaRelease2026!'
+            keyAlias 'karhutla_release_key'
+            keyPassword 'KarhutlaRelease2026!'
+        }
     }
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -32,5 +42,7 @@ dependencies {
     implementation 'androidx.fragment:fragment-ktx:1.7.1'
     implementation 'androidx.recyclerview:recyclerview:1.3.2'
     implementation 'com.google.android.material:material:1.12.0'
+    implementation platform('com.google.firebase:firebase-bom:33.16.0')
+    implementation 'com.google.firebase:firebase-auth'
     testImplementation 'junit:junit:4.13.2'
 }

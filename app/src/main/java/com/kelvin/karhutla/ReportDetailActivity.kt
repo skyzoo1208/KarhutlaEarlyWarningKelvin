@@ -2,9 +2,12 @@ package com.kelvin.karhutla
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
 import android.view.View
 import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -17,8 +20,10 @@ class ReportDetailActivity:AppCompatActivity(){
     private lateinit var user:User
     override fun onCreate(savedInstanceState:Bundle?){
         super.onCreate(savedInstanceState)
-        val uid=getSharedPreferences("local_session",MODE_PRIVATE).getLong("user_id",-1)
-        user=db.getUser(uid) ?: run{finish();return}
+        user = SessionGate.current(this, db) ?: run {
+            finish()
+            return
+        }
         reportId=intent.getLongExtra("report_id",-1)
         if(db.report(reportId,user)==null){AppUi.toast(this,"Akses laporan ditolak atau laporan tidak tersedia");finish();return}
         binding=ActivityReportDetailBinding.inflate(layoutInflater)
@@ -30,6 +35,9 @@ class ReportDetailActivity:AppCompatActivity(){
         }
         binding.actionButton.setOnClickListener{showActions()}
         binding.deleteButton.setOnClickListener{confirmDelete()}
+        binding.editButton.setOnClickListener {
+            showEditDialog()
+        }
         refresh()
     }
     override fun onResume(){super.onResume();if(::binding.isInitialized)refresh()}
@@ -71,6 +79,104 @@ class ReportDetailActivity:AppCompatActivity(){
         }
         val canDelete = user.role == "Admin" || (user.role == "Masyarakat" && r.reporterId == user.id)
         binding.deleteButton.visibility = if (canDelete) View.VISIBLE else View.GONE
+
+        val canEdit =
+            user.role == "Masyarakat" &&
+            r.reporterId == user.id &&
+            r.status == FireRules.PENDING
+
+        binding.editButton.visibility =
+            if (canEdit) View.VISIBLE else View.GONE
+    }
+    private fun showEditDialog() {
+
+        val report = db.report(reportId, user) ?: return
+
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+
+            setPadding(
+                AppUi.dp(this@ReportDetailActivity, 20),
+                AppUi.dp(this@ReportDetailActivity, 12),
+                AppUi.dp(this@ReportDetailActivity, 20),
+                AppUi.dp(this@ReportDetailActivity, 4)
+            )
+        }
+
+        val description = EditText(this).apply {
+            hint = getString(R.string.edit_description)
+            setText(report.description)
+
+            inputType =
+                InputType.TYPE_CLASS_TEXT or
+                InputType.TYPE_TEXT_FLAG_MULTI_LINE
+
+            minLines = 3
+            maxLines = 6
+        }
+
+        val address = EditText(this).apply {
+            hint = getString(R.string.edit_address)
+            setText(report.address)
+            setSingleLine(true)
+        }
+
+        container.addView(description)
+        container.addView(address)
+
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.edit_report_title)
+            .setView(container)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.save, null)
+            .create()
+
+        dialog.setOnShowListener {
+
+            dialog.getButton(
+                AlertDialog.BUTTON_POSITIVE
+            ).setOnClickListener {
+
+                val newDescription =
+                    description.text.toString().trim()
+
+                val newAddress =
+                    address.text.toString().trim()
+
+                if (newDescription.length < 15) {
+                    description.error =
+                        getString(R.string.edit_minimum)
+
+                    description.requestFocus()
+                    return@setOnClickListener
+                }
+
+                val success = db.updateReportDetails(
+                    user = user,
+                    id = reportId,
+                    description = newDescription,
+                    address = newAddress
+                )
+
+                if (success) {
+                    AppUi.toast(
+                        this,
+                        getString(R.string.edit_success)
+                    )
+
+                    dialog.dismiss()
+                    refresh()
+
+                } else {
+                    AppUi.toast(
+                        this,
+                        getString(R.string.edit_failed)
+                    )
+                }
+            }
+        }
+
+        dialog.show()
     }
     private fun confirmDelete(){
         MaterialAlertDialogBuilder(this)

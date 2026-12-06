@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "83006655523",
+    "project_id": "siagakarhutlakelvin",
+    "storage_bucket": "siagakarhutlakelvin.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:83006655523:android:d5f3954a6c50801d5a7596",
+        "android_client_info": {
+          "package_name": "com.kelvin.karhutla"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPtdmSRSJSYQE2H1SJgW0dqr-7lvtLsYk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -19,8 +19,7 @@ class MainActivity:AppCompatActivity() {
     private var currentTab=R.id.nav_home
     private val notifyPermission=registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
     override fun onCreate(savedInstanceState:Bundle?) {
-        val id=getSharedPreferences("local_session",MODE_PRIVATE).getLong("user_id",-1)
-        val user=db.getUser(id)
+        val user = SessionGate.current(this, db)
         if(user==null){
             super.onCreate(savedInstanceState)
             startActivity(Intent(this,AuthActivity::class.java))
@@ -69,5 +68,13 @@ class MainActivity:AppCompatActivity() {
     fun openReport(){startActivity(Intent(this,ReportFormActivity::class.java))}
     fun openDetail(reportId:Long){startActivity(Intent(this,ReportDetailActivity::class.java).putExtra("report_id",reportId))}
     fun openBnpbWeb(){startActivity(Intent(this,BnpbWebActivity::class.java))}
-    fun logout(){getSharedPreferences("local_session",MODE_PRIVATE).edit().clear().apply();startActivity(Intent(this,AuthActivity::class.java));finish()}
+    fun logout() {
+        SessionGate.logout(this)
+
+        startActivity(
+            Intent(this, AuthActivity::class.java)
+        )
+
+        finish()
+    }
 }
